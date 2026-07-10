@@ -1,5 +1,5 @@
-import jwt from "jsonwebtoken";
-import { getEnv } from "../../config/env.js";
+import { generateToken } from "../../auth/jwt.js";
+import { AppError } from "../../utils/AppError.js";
 
 export class AuthService {
   constructor(authRepository) {
@@ -9,20 +9,15 @@ export class AuthService {
   async login(username, password) {
     const user = await this.authRepository.findByUsername(username);
     if (!user) {
-      throw new Error("Invalid username or password");
+      throw new AppError("Invalid username or password", 401);
     }
 
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
-      throw new Error("Invalid username or password");
+      throw new AppError("Invalid username or password", 401);
     }
 
-    const { JWT_SECRET } = getEnv();
-    const token = jwt.sign(
-      { userId: user._id, username: user.username },
-      JWT_SECRET,
-      { expiresIn: "1d" } // Token expires in 1 day as per plan
-    );
+    const token = generateToken({ userId: user._id, username: user.username });
 
     return { token, user: { id: user._id, username: user.username } };
   }

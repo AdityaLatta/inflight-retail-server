@@ -1,5 +1,4 @@
-import jwt from "jsonwebtoken";
-import { getEnv } from "../config/env.js";
+import { verifyToken } from "../auth/jwt.js";
 
 export function requireAuth(req, res, next) {
   const authHeader = req.headers.authorization;
@@ -10,8 +9,7 @@ export function requireAuth(req, res, next) {
   const token = authHeader.split(" ")[1];
 
   try {
-    const { JWT_SECRET } = getEnv();
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = verifyToken(token);
     req.user = decoded; // Contains userId and username
     next();
   } catch (error) {

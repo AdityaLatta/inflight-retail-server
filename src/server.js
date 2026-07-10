@@ -1,6 +1,7 @@
 import { getEnv, loadEnv } from "./config/env.js";
 import { createApp } from "./app.js";
 import { connectDB } from "./infra/database.js";
+import { logger } from "./utils/logger.js";
 
 async function startServer() {
   loadEnv();
@@ -12,10 +13,10 @@ async function startServer() {
   const { PORT } = getEnv();
 
   app.listen(PORT, () => {
-    console.log(`Server started on port ${PORT}`);
+    logger.info(`Server started on port ${PORT}`);
   });
 }
 
 startServer().catch((error) => {
-  console.error("Failed to start server", error);
+  logger.error("Failed to start server", error);
 });

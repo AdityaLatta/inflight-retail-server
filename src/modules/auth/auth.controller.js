@@ -1,52 +1,39 @@
+import { AppError } from "../../utils/AppError.js";
+import { AppResponse } from "../../utils/AppResponse.js";
+import { asyncHandler } from "../../utils/asyncHandler.js";
+import { ErrorCodes } from "../../utils/errorCodes.js";
+
 export class AuthController {
   constructor(authService) {
     this.authService = authService;
   }
 
   // Arrow function to bind 'this' automatically
-  login = async (req, res, next) => {
-    try {
-      const { username, password } = req.body;
-      
-      if (!username || !password) {
-        return res.status(400).json({ error: "Username and password are required" });
-      }
+  login = asyncHandler(async (req, res, next) => {
+    // req.body is already validated by Zod at this point
+    const { username, password } = req.body;
+    
+    const { token, user } = await this.authService.login(username, password);
+    
+    AppResponse.ok(res, {
+      message: "Login successful",
+      token, // Using bearer token in response body
+      user
+    });
+  });
 
-      const { token, user } = await this.authService.login(username, password);
-      
-      res.status(200).json({
-        message: "Login successful",
-        token, // Using bearer token in response body
-        user
-      });
-    } catch (error) {
-      if (error.message === "Invalid username or password") {
-        return res.status(401).json({ error: error.message });
-      }
-      next(error);
+  getMe = asyncHandler(async (req, res, next) => {
+    if (!req.user) {
+      throw new AppError("Unauthorized", 401, ErrorCodes.UNAUTHORIZED);
     }
-  };
+    const user = await this.authService.getUserByUsername(req.user.username);
+    if (!user) {
+      throw new AppError("User not found", 404, ErrorCodes.NOT_FOUND);
+    }
+    AppResponse.ok(res, { user });
+  });
 
-  getMe = async (req, res, next) => {
-    try {
-      if (!req.user) {
-        return res.status(401).json({ error: "Unauthorized" });
-      }
-      const user = await this.authService.getUserByUsername(req.user.username);
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
-      res.status(200).json({ user });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  logout = (req, res, next) => {
-    try {
-      res.status(200).json({ message: "Logged out successfully" });
-    } catch (error) {
-      next(error);
-    }
-  };
+  logout = asyncHandler(async (req, res, next) => {
+    AppResponse.message(res, "Logged out successfully");
+  });
 }

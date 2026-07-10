@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import { z } from "zod";
+import { logger } from "../utils/logger.js";
 
 const envSchema = z.object({
   PORT: z.coerce.number().default(8000),
@@ -30,7 +31,7 @@ export function loadEnv() {
     const errors = result.error.issues.map(
       (e) => `${e.path.join(".")}: ${e.message}`,
     );
-    console.error("Invalid environment variables:", errors.join(", "));
+    logger.error(`Invalid environment variables: ${errors.join(", ")}`);
     process.exit(1);
   }
 
