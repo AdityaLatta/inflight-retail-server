@@ -1,5 +1,6 @@
 import { generateToken } from "../../auth/jwt.js";
 import { AppError } from "../../utils/AppError.js";
+import { ErrorCodes } from "../../utils/errorCodes.js";
 
 export class AuthService {
   constructor(authRepository) {
@@ -9,12 +10,12 @@ export class AuthService {
   async login(username, password) {
     const user = await this.authRepository.findByUsername(username);
     if (!user) {
-      throw new AppError("Invalid username or password", 401);
+      throw new AppError("Invalid username or password", 401, ErrorCodes.UNAUTHORIZED);
     }
 
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
-      throw new AppError("Invalid username or password", 401);
+      throw new AppError("Invalid username or password", 401, ErrorCodes.UNAUTHORIZED);
     }
 
     const token = generateToken({ userId: user._id, username: user.username });
