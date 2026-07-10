@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { requireAuth } from "../../middlewares/auth.middleware.js";
+import { requireAuth } from "../../middlewares/requireAuth.js";
 import { validate } from "../../middlewares/validate.js";
 import { loginSchema } from "./auth.schemas.js";
 
