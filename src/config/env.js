@@ -17,15 +17,6 @@ const envSchema = z.object({
   REQUEST_TIMEOUT_MS: z.coerce.number().default(30000),
   // Graceful shutdown
   SHUTDOWN_TIMEOUT_MS: z.coerce.number().default(10000),
-  // Account lockout
-  LOGIN_MAX_ATTEMPTS: z.coerce.number().default(5),
-  LOGIN_LOCKOUT_MINUTES: z.coerce.number().default(15),
-  // Cookie settings
-  COOKIE_SECURE: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((v) => v === "true"),
-  COOKIE_DOMAIN: z.string().optional(),
 });
 
 let env;

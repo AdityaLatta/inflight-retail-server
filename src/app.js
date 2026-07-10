@@ -6,6 +6,8 @@ import { getEnv } from "./config/index.js";
 import { requestTimeout } from "./middlewares/requestTimeout.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
+import { AuthModule } from "./modules/auth/auth.module.js";
+
 export function createApp() {
   const app = express();
   const env = getEnv();
@@ -34,9 +36,13 @@ export function createApp() {
 
   app.get("/health", async (req, res) => {
     res.status(200).json({
-      message: "Server is running ",
+      message: "Server is running",
     });
   });
+
+  // ---- Modules / Routes ----
+  const authModule = AuthModule.init();
+  app.use("/api/v1/auth", authModule.router);
 
   // ---- 404 ----
   app.use((req, res) => {
@@ -49,5 +55,5 @@ export function createApp() {
   // ---- Error handler (last) ----
   app.use(errorHandler);
 
-  return { app, modules };
+  return { app };
 }
