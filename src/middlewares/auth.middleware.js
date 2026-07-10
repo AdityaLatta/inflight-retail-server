@@ -1,9 +1,11 @@
 import { verifyToken } from "../auth/jwt.js";
+import { AppError } from "../utils/AppError.js";
+import { ErrorCodes } from "../utils/errorCodes.js";
 
 export function requireAuth(req, res, next) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Unauthorized" });
+    return next(new AppError("Unauthorized", 401, ErrorCodes.UNAUTHORIZED));
   }
 
   const token = authHeader.split(" ")[1];
@@ -13,6 +15,8 @@ export function requireAuth(req, res, next) {
     req.user = decoded; // Contains userId and username
     next();
   } catch (error) {
-    return res.status(401).json({ error: "Invalid or expired token" });
+    return next(
+      new AppError("Invalid or expired token", 401, ErrorCodes.UNAUTHORIZED),
+    );
   }
 }
