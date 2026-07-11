@@ -10,6 +10,9 @@ import { AppResponse } from "./utils/AppResponse.js";
 import { ErrorCodes } from "./utils/errorCodes.js";
 
 import { AuthModule } from "./modules/auth/auth.module.js";
+import { FoodModule } from "./modules/food/food.module.js";
+import { EntertainmentModule } from "./modules/entertainment/entertainment.module.js";
+import { DutyFreeModule } from "./modules/dutyfree/dutyfree.module.js";
 
 export function createApp() {
   const app = express();
@@ -48,6 +51,15 @@ export function createApp() {
   // ---- Modules / Routes ----
   const authModule = AuthModule.init();
   app.use("/api/v1/auth", authModule.router);
+
+  const foodModule = FoodModule.init();
+  app.use("/api/v1/food", foodModule.router);
+
+  const entertainmentModule = EntertainmentModule.init();
+  app.use("/api/v1/entertainment", entertainmentModule.router);
+
+  const dutyFreeModule = DutyFreeModule.init();
+  app.use("/api/v1/dutyfree", dutyFreeModule.router);
 
   // ---- 404 Handler ----
   app.use((req, res, next) => {
