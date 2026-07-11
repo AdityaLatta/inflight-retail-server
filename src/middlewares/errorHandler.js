@@ -17,6 +17,23 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
+  // Handle Mongoose Validation Error
+  if (err.name === "ValidationError") {
+    const messages = Object.values(err.errors).map((val) => val.message);
+    return res.status(400).json({
+      error: `Validation Error: ${messages.join(", ")}`,
+      code: ErrorCodes.VALIDATION_ERROR,
+    });
+  }
+
+  // Handle Mongoose Cast Error
+  if (err.name === "CastError") {
+    return res.status(400).json({
+      error: `Invalid ${err.path}: ${err.value}`,
+      code: ErrorCodes.VALIDATION_ERROR,
+    });
+  }
+
   res.status(500).json({
     error: "Internal Server Error",
     code: ErrorCodes.INTERNAL_ERROR,
