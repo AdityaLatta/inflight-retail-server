@@ -13,6 +13,7 @@ import { AuthModule } from "./modules/auth/auth.module.js";
 import { FoodModule } from "./modules/food/food.module.js";
 import { EntertainmentModule } from "./modules/entertainment/entertainment.module.js";
 import { DutyFreeModule } from "./modules/dutyfree/dutyfree.module.js";
+import { OrderModule } from "./modules/order/order.module.js";
 
 export function createApp() {
   const app = express();
@@ -60,6 +61,9 @@ export function createApp() {
 
   const dutyFreeModule = DutyFreeModule.init();
   app.use("/api/v1/dutyfree", dutyFreeModule.router);
+
+  const orderModule = OrderModule.init();
+  app.use("/api/v1/orders", orderModule.router);
 
   // ---- 404 Handler ----
   app.use((req, res, next) => {
