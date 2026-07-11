@@ -1,14 +1,14 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import { Food } from "../modules/food/food.model.js";
-import { Entertainment } from "../modules/entertainment/entertainment.model.js";
-import { DutyFree } from "../modules/dutyfree/dutyfree.model.js";
+import { Food } from "../src/modules/food/food.model.js";
+import { Entertainment } from "../src/modules/entertainment/entertainment.model.js";
+import { DutyFree } from "../src/modules/dutyfree/dutyfree.model.js";
 import path from "path";
 import { fileURLToPath } from "url";
 
 // Load .env relative to this file
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.join(__dirname, "../../.env") });
+dotenv.config({ path: path.join(__dirname, "../.env") });
 
 const foodData = [
   // Hot Meals (5)
