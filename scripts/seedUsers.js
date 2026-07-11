@@ -12,25 +12,27 @@ async function seedUser() {
     // Connect to the database
     await connectDB();
 
-    logger.info("Checking for existing dummy user...");
-    const existingUser = await User.findOne({ username: "admin" });
+    logger.info("Clearing existing users...");
+    await User.deleteMany({});
 
-    if (existingUser) {
-      logger.info("User 'admin' already exists. Skipping creation.");
-    } else {
-      logger.info("Creating dummy user...");
-
-      // The pre('save') hook in user.model.js will automatically hash the password!
-      const dummyUser = new User({
+    logger.info("Creating users...");
+    const usersData = [
+      {
         username: "admin",
         password: "password123",
-      });
+      },
+      {
+        username: "9E5D16",
+        password: "password123",
+      },
+    ];
 
-      await dummyUser.save();
-      logger.info("Dummy user created successfully!");
-      logger.info("Username: admin");
-      logger.info("Password: password123");
+    for (const data of usersData) {
+      const user = new User(data);
+      await user.save();
     }
+    
+    logger.info("Users created successfully!");
   } catch (error) {
     logger.error(`Error seeding user: ${error.message}`);
   } finally {
