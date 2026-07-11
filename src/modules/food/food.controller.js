@@ -1,26 +1,19 @@
 import { AppResponse } from "../../utils/AppResponse.js";
+import { asyncHandler } from "../../utils/asyncHandler.js";
 
 export class FoodController {
   constructor(foodService) {
     this.foodService = foodService;
   }
 
-  getAllFood = async (req, res, next) => {
-    try {
-      const { category } = req.query;
-      const foods = await this.foodService.getAllFoods(category);
-      AppResponse.ok(res, { foods });
-    } catch (error) {
-      next(error);
-    }
-  };
+  getAllFood = asyncHandler(async (req, res, next) => {
+    const { category } = req.query;
+    const foods = await this.foodService.getAllFoods(category);
+    AppResponse.ok(res, { foods });
+  });
 
-  getFoodById = async (req, res, next) => {
-    try {
-      const food = await this.foodService.getFoodById(req.params.id);
-      AppResponse.ok(res, { food });
-    } catch (error) {
-      next(error);
-    }
-  };
+  getFoodById = asyncHandler(async (req, res, next) => {
+    const food = await this.foodService.getFoodById(req.params.id);
+    AppResponse.ok(res, { food });
+  });
 }

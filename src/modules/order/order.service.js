@@ -15,10 +15,10 @@ export class OrderService {
       status: "completed" // Default to completed for demo purposes
     };
 
-    return await this.orderRepository.create(orderData);
+    return this.orderRepository.create(orderData);
   }
 
   async getUserOrders(userId) {
-    return await this.orderRepository.findByUserId(userId);
+    return this.orderRepository.findByUserId(userId);
   }
 }

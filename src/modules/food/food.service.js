@@ -10,7 +10,7 @@ export class FoodService {
     if (category) {
       filter.category = category;
     }
-    return await this.foodRepository.findAll(filter);
+    return this.foodRepository.findAll(filter);
   }
 
   async getFoodById(id) {

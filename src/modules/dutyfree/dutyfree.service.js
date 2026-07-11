@@ -10,7 +10,7 @@ export class DutyFreeService {
     if (category) {
       filter.category = category;
     }
-    return await this.dutyFreeRepository.findAll(filter);
+    return this.dutyFreeRepository.findAll(filter);
   }
 
   async getDutyFreeById(id) {

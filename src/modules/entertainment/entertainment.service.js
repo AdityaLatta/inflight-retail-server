@@ -10,7 +10,7 @@ export class EntertainmentService {
     if (category) {
       filter.category = category;
     }
-    return await this.entertainmentRepository.findAll(filter);
+    return this.entertainmentRepository.findAll(filter);
   }
 
   async getEntertainmentById(id) {
